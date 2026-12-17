@@ -1,0 +1,36 @@
+# Lance la base de données avec :   docker compose up -d
+# Arrête-la avec :                  docker compose down
+services:
+
+  # La base de données MySQL
+  mysql:
+    image: mysql:8.4
+    container_name: boutique-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root        # mot de passe de l'administrateur
+      MYSQL_DATABASE: boutique         # base créée automatiquement
+      MYSQL_USER: boutique             # utilisateur utilisé par le programme Java
+      MYSQL_PASSWORD: boutique123
+    ports:
+      - "3306:3306"                    # le Java se connecte sur localhost:3306
+    volumes:
+      # Au 1er démarrage, MySQL exécute ce script (création des tables + données)
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # Les données sont gardées même si on arrête le conteneur
+      - boutique-data:/var/lib/mysql
+
+  # phpMyAdmin : pour voir la base dans le navigateur -> http://localhost:8080
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: boutique-phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+
+volumes:
+  boutique-data:

@@ -2,18 +2,16 @@ package boutique;
 
 import java.util.ArrayList;
 
-public class Client {
-    private int id;
-    private String nom;
-    private String prenom;
+// HÉRITAGE : Client "extends" Personne.
+// Client récupère automatiquement id, nom, prenom et leurs getters,
+// et ajoute ce qui est propre à un client : l'adresse et les commandes.
+public class Client extends Personne {
     private String adresse;
     private ArrayList<Commande> commandes;
 
     // Constructeur : le client n'a aucune commande
     public Client(int id, String nom, String prenom, String adresse) {
-        this.id = id;
-        this.nom = nom;
-        this.prenom = prenom;
+        super(id, nom, prenom); // appelle le constructeur de Personne
         this.adresse = adresse;
         this.commandes = new ArrayList<Commande>();
     }
@@ -35,23 +33,10 @@ public class Client {
 
     // Affiche toutes les commandes du client
     public void afficherCommandes() {
-        System.out.println("Commandes de " + this.prenom + " " + this.nom + " :");
+        System.out.println("Commandes de " + getNomComplet() + " :");
         for (Commande c : this.commandes) {
             System.out.println(c);
         }
-    }
-
-    
-    public int getId() {
-        return this.id;
-    }
-
-    public String getNom() {
-        return this.nom;
-    }
-
-    public String getPrenom() {
-        return this.prenom;
     }
 
     public String getAdresse() {
@@ -62,9 +47,9 @@ public class Client {
         return this.commandes;
     }
 
-    
+    // On réutilise le toString() de Personne avec super.toString()
     @Override
     public String toString() {
-        return "Client " + this.id + " : " + this.prenom + " " + this.nom + ", " + this.adresse;
+        return "Client " + super.toString() + ", " + this.adresse;
     }
 }

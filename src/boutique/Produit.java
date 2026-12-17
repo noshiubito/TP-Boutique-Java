@@ -35,9 +35,16 @@ public class Produit {
         return this.stock > 0;
     }
 
-    // Prix avec la TVA de 20 %, arrondi à 2 chiffres après la virgule
+    // Taux de TVA d'un produit normal : 20 %
+    // Les classes filles (ex : ProduitAlimentaire) peuvent changer ce taux
+    public float getTauxTVA() {
+        return 0.20f;
+    }
+
+    // Prix avec la TVA, arrondi à 2 chiffres après la virgule
+    // getTauxTVA() donne 20 % pour un Produit et 5,5 % pour un ProduitAlimentaire
     public float prixTTC() {
-        float prix = this.prixHT * 1.2f;
+        float prix = this.prixHT * (1 + getTauxTVA());
         return Math.round(prix * 100) / 100f;
     }
     
