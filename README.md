@@ -1,7 +1,7 @@
 # TP Boutique
 
 Petit programme Java qui gère des clients, des commandes et des produits,
-avec de l'**héritage** et une **base de données MySQL lancée avec Docker**.
+avec de l'**héritage**, une **interface**, des **tests unitaires** et une **base de données MySQL lancée avec Docker**.
 
 ## Les classes
 
@@ -9,7 +9,10 @@ avec de l'**héritage** et une **base de données MySQL lancée avec Docker**.
 - `Client` : **hérite de** `Personne` (`extends`), ajoute l'adresse et la liste des commandes
 - `Produit` : un produit avec son prix, son stock et sa TVA (20 %)
 - `ProduitAlimentaire` : **hérite de** `Produit`, ajoute une date limite et **redéfinit** la TVA (5,5 %)
-- `Commande` : une commande et la liste de ses produits
+- `Commande` : une commande, la liste de ses produits et la livraison choisie
+- `Livraison` : **interface** (un contrat) avec `getNom()` et `calculerFrais(commande)`
+- `LivraisonDomicile` : **implémente** `Livraison`, 5 € de frais, gratuite à partir de 50 € HT
+- `PointRelais` : **implémente** `Livraison`, toujours 2 €
 - `BaseDeDonnees` : fait le lien avec MySQL (JDBC) : lire, ajouter, enregistrer
 - `Main` : le programme qui teste tout
 
@@ -26,6 +29,25 @@ avec de l'**héritage** et une **base de données MySQL lancée avec Docker**.
 - `super(...)` : dans le constructeur de la fille, appelle le constructeur de la mère.
 - `@Override` : la fille remplace une méthode de la mère (`getTauxTVA()` donne 5,5 % au lieu de 20 %).
 - Polymorphisme : `Produit p = new ProduitAlimentaire(...)` marche, et `p.prixTTC()` utilise la bonne TVA.
+
+## L'interface en résumé
+
+- Une interface est un **contrat** : elle dit quelles méthodes il faut, sans écrire leur code.
+- `implements` : la classe s'engage à écrire toutes les méthodes du contrat.
+- `Commande` connaît seulement `Livraison` : pour ajouter un nouveau mode de livraison,
+  on crée une nouvelle classe, sans modifier `Commande`.
+
+La livraison choisie n'est pas enregistrée dans la base de données.
+
+## Lancer les tests unitaires (JUnit 5)
+
+Les tests sont dans le dossier `test` et n'ont pas besoin de Docker.
+
+Dans Eclipse : clic droit sur le dossier `test` > Run As > JUnit Test.
+Barre verte = tous les tests passent, barre rouge = au moins un test a échoué.
+
+JUnit est le fichier `lib/junit-platform-console-standalone-1.11.4.jar`, déjà déclaré dans `.classpath`.
+Si Eclipse ne le voit pas : clic droit sur le projet > Refresh (F5).
 
 ## La base de données
 

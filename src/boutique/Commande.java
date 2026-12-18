@@ -7,6 +7,7 @@ public class Commande {
     private int date; // format AAAAMMJJ, par exemple 20261126
     private Client client;
     private ArrayList<Produit> produits;
+    private Livraison livraison; // le type est l'INTERFACE ; null si rien n'est choisi
 
     // Constructeur : au début, la commande est vide
     public Commande(int id, int date, Client client) {
@@ -49,6 +50,20 @@ public class Commande {
         return total;
     }
 
+    // Choisit la livraison : accepte tout objet qui "implements Livraison"
+    public void choisirLivraison(Livraison l) {
+        this.livraison = l;
+    }
+
+    // Renvoie le panier + les frais de port (si une livraison est choisie)
+    public float calculerTotal() {
+        if (this.livraison == null) {
+            return calculerPanier(); // pas de livraison, pas de frais
+        }
+        // "this" = cette commande, pour que la livraison calcule ses frais
+        return calculerPanier() + this.livraison.calculerFrais(this);
+    }
+
     // Affiche tous les produits de la commande
     public void afficherProduits() {
         for (Produit p : this.produits) {
@@ -70,6 +85,10 @@ public class Commande {
 
     public ArrayList<Produit> getProduits() {
         return this.produits;
+    }
+
+    public Livraison getLivraison() {
+        return this.livraison;
     }
 
     @Override

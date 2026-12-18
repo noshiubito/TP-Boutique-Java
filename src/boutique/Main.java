@@ -50,6 +50,7 @@ public class Main {
         System.out.println("Après suppression : " + c1.nombreCommandes());
 
         testHeritage();
+        testInterface();
         testBaseDeDonnees();
     }
 
@@ -69,6 +70,30 @@ public class Main {
         // Client hérite de Personne : getNomComplet() vient de Personne
         Client c = new Client(10, "Durand", "Paul", "3 place Bellecour");
         System.out.println("Nom complet (méthode de Personne) : " + c.getNomComplet());
+    }
+
+    // ===== PARTIE 3 : INTERFACE =====
+    public static void testInterface() {
+        System.out.println();
+        System.out.println("===== INTERFACE =====");
+
+        // Une commande avec un clavier à 25 €
+        Client c = new Client(20, "Petit", "Marie", "8 rue Victor Hugo");
+        Commande cmd = new Commande(20, 20261218, c);
+        cmd.ajouterProduit(new Produit(20, "Clavier", 25.0f, 5));
+
+        // Deux variables de type Livraison (l'interface), mais deux classes différentes
+        Livraison domicile = new LivraisonDomicile();
+        Livraison relais = new PointRelais();
+
+        // Même méthode calculerFrais(), mais résultat différent
+        System.out.println("Panier : " + cmd.calculerPanier() + " € HT");
+        System.out.println(domicile.getNom() + " : " + domicile.calculerFrais(cmd) + " € de frais");
+        System.out.println(relais.getNom() + " : " + relais.calculerFrais(cmd) + " € de frais");
+
+        // On choisit le point relais : total = panier + frais
+        cmd.choisirLivraison(relais);
+        System.out.println("Total avec " + cmd.getLivraison().getNom() + " : " + cmd.calculerTotal() + " € HT");
     }
 
     // BASE DE DONNÉES (Docker)
